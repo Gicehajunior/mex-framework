@@ -1,0 +1,17 @@
+.env
+.vscode
+.DS_Store
+node_modules
+public/store/services/accounts/serviceAccountKey.json
+public/bootstrap
+public/assets
+myexpress-framework
+public/logs/*.txt
+public/store/docs/*
+tests/none
+public/store/sessions/*.json
+public/store/images/avatars/* 
+projects.code-workspace
+
+# tests to exclude
+tests/integration/simulateTransaction.js

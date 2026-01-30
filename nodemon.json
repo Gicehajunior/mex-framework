@@ -1,0 +1,5 @@
+{
+    "watch": ["server.ts", "config", "routes", "app", "config", ".env"],
+    "ignore": ["public/*", "resources/*", "tests/*"],
+    "ext": "js,json,ts,env"
+}
