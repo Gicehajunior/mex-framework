@@ -1,5 +1,4 @@
-import config from '@config/config';
-import User from '@models/User'; 
+import config from '@config/config'; 
 import Exception from '@config/exceptions';
 import RedisCache from '@config/redisCache';
 import allowedRoutes from '@config/routes'; 

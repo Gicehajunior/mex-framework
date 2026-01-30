@@ -1,13 +1,12 @@
-import config from '@config/config';
-import User from '@models/User'; 
+import config from '@config/config'; 
 import Exception from '@config/exceptions';
 import RedisCache from '@config/redisCache';
 import allowedRoutes from '@config/routes'; 
 
-class YohPalController {
+class QuickDocsController {
     static async index(req, res) { 
-        return res.render("web/documentation/yohphal-api", { title: "YohPal API Documentation" });
+        return res.render("/documentation", { title: "Get Started Mex Framework" });
     }
 }
 
-export default YohPalController;
+export default QuickDocsController;
