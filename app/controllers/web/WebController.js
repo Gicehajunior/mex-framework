@@ -1,6 +1,5 @@
 import bcrypt from 'bcryptjs';
-import jwt from 'jsonwebtoken';
-import User from '@models/User';
+import jwt from 'jsonwebtoken'; 
 import config from '@config/config';
 
 class WebController {

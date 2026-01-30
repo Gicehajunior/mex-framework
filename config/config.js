@@ -105,6 +105,7 @@ export default {
         UNIVERSE_DOMAIN: process.env.FIREBASE_UNIVERSE_DOMAIN || ''
     },
     CACHE: {
+        USE: '', 
         REDIS: {
             USE_REDIS_LOCAL: process.env.USE_REDIS_LOCAL || false,
             REDIS_USERNAME: process.env.REDIS_USERNAME || '',

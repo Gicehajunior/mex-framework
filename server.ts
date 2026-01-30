@@ -69,31 +69,28 @@ if (config.APP.APP_DEBUG) {
     app.use(morgan('combined'));
 }
 
-if (config.CACHE.USE == 'redis') {
-    const rdCache = new RedisCache();
-    const RedisStore = RedisStoreFactory(session); 
-    const FileStore = sessionFileStore(session);
-}
-
 // Session Middleware with Redis Store 
 const InitializeServer = async () => {
     let store: any = undefined; // default memory store 
-    if (config.CACHE.USE == 'redis') {
-        const client = await rdCache.initRedisCaching();
-        
-        //  include the redis middleware
-        app.use(async (req, res, next) => {
-            req.redis = rdCache;
-            next();
-        });
-    }
 
     try {
-        if (config.CACHE.USE == 'redis' && config.SESSION.SESSION_STORAGE == 'redis'){
+        if (config.CACHE.USE == 'redis') {
+            const rdCache = new RedisCache();
+            const RedisStore = RedisStoreFactory(session); 
+            
+            const client = await rdCache.initRedisCaching();
+            
+            //  include the redis middleware
+            app.use(async (req, res, next) => {
+                req.redis = rdCache;
+                next();
+            }); 
+
             store = new RedisStore({ client });
         }
 
         if (config.CACHE.USE !== 'redis' && config.SESSION.SESSION_STORAGE == 'file') {
+            const FileStore = sessionFileStore(session);
             const sessionDir = path.join(process.cwd(), config.SESSION.LOCAL_FILE_PATH);
             if (!fs.existsSync(sessionDir)) {
                 fs.mkdirSync(sessionDir, { recursive: true });

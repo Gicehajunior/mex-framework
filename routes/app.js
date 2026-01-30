@@ -15,7 +15,7 @@
 import express from "express";
 import { upload } from "@config/storage";
 import authRoutes from "@routes/auth";
-import DocumentationController from "@app/controllers/api/DocumentationController";  
+import WebController from "@app/controllers/web/WebController";  
 
 const router = express.Router();
 
@@ -23,6 +23,6 @@ const router = express.Router();
 authRoutes(router);
 
 // Add New Routes here...
-router.get('/documentation', DocumentationController.index);
+router.get('/', WebController.index);
 
 export default router;
